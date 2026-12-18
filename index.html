@@ -295,15 +295,13 @@
     .file-row .placeholder { color: var(--muted); }
 
     .music-player { display: grid; grid-template-columns: 84px 1fr; gap: 15px; align-items: center; padding: 12px 14px; }
-    .album { width: 72px; height: 72px; position: relative; overflow: hidden; border: 1px solid var(--white); color: var(--black); background: var(--white); }
-    .album::before, .album::after { content: ""; position: absolute; background: var(--black); }
-    .album::before { width: 16px; height: 58px; left: 28px; top: 7px; transform: skew(-12deg); }
-    .album::after { width: 48px; height: 16px; left: 12px; top: 38px; transform: skew(17deg); }
-    .album span { position: absolute; z-index: 2; inset: auto 3px 2px; color: var(--white); font-size: 7px; text-align: center; mix-blend-mode: difference; }
+    .album { display: block; width: 72px; height: 72px; object-fit: cover; border: 1px solid var(--line); background: var(--panel-2); }
     .song-head { display: flex; justify-content: space-between; gap: 10px; }
     .song-title { overflow: hidden; color: var(--white); text-overflow: ellipsis; white-space: nowrap; }
     .song-state, .song-artist { color: var(--muted); }
     .song-artist { margin-top: 2px; font-size: 9px; }
+    .song-artist a { text-underline-offset: 2px; }
+    .song-artist a:hover, .song-artist a:focus-visible { color: var(--white); }
     .song-progress { margin-top: 12px; display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; color: var(--muted); font-size: 8px; }
     .progress-rail { height: 5px; border: 1px solid var(--faint); }
     .progress-fill { display: block; width: 61%; height: 100%; background: var(--white); }
@@ -317,20 +315,6 @@
     .volume-control input::-webkit-slider-thumb { width: 7px; height: 13px; appearance: none; border: 1px solid var(--black); border-radius: 0; background: var(--white); }
     .volume-control input::-moz-range-thumb { width: 7px; height: 13px; border: 1px solid var(--black); border-radius: 0; background: var(--white); }
     .volume-control output { min-width: 25px; text-align: right; }
-
-    .audio-mount {
-      position: fixed;
-      z-index: -20;
-      left: -199px;
-      top: -199px;
-      width: 200px;
-      height: 200px;
-      overflow: hidden;
-      opacity: .01;
-      pointer-events: none;
-    }
-
-    .audio-mount iframe { width: 200px; height: 200px; border: 0; }
 
     .htop { display: flex; flex-direction: column; padding: 9px 11px; overflow: hidden; font-size: 9px; }
     .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 15px; padding-bottom: 8px; border-bottom: 1px solid var(--faint); }
@@ -467,8 +451,6 @@
       .file-row a, .file-row .placeholder { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
       .music-player { grid-template-columns: 62px minmax(0, 1fr); gap: 9px; padding: 10px; overflow: auto; }
       .album { width: 56px; height: 56px; }
-      .album::before { width: 12px; height: 43px; left: 22px; }
-      .album::after { width: 38px; height: 12px; left: 9px; top: 30px; }
       .song-head { align-items: start; }
       .song-title { white-space: normal; }
       .transport button, .transport a { height: 32px; line-height: 30px; padding: 0 8px; touch-action: manipulation; }
@@ -487,8 +469,8 @@
     @media (max-width: 420px) {
       .power { display: none !important; }
       .bar-right #clock { border-right: 0; }
-      .music-player { grid-template-columns: 1fr; }
-      .album { display: none; }
+      .music-player { grid-template-columns: 48px minmax(0, 1fr); gap: 8px; }
+      .album { width: 44px; height: 44px; }
       .fetch pre { font-size: 4.6px; }
       .vim-pos { display: none; }
     }
@@ -513,7 +495,7 @@
     </div>
     <div class="bar-center" aria-hidden="true">
       <span class="bar-meter" id="waybarMeter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <span>Lunatic Eyes</span>
+      <span>ERASE YOUR SOCIAL</span>
     </div>
     <div class="bar-right">
       <span class="network">NET pyon_net</span>
@@ -606,16 +588,16 @@
 
     <section class="window" id="music" data-workspace="4" hidden aria-labelledby="musicTitle">
       <header class="titlebar">
-        <span class="title-app">ncmpcpp</span><span class="title-name" id="musicTitle">playlist / touhou</span>
+        <span class="title-app">ncmpcpp</span><span class="title-name" id="musicTitle">now playing</span>
         <span class="window-controls"><button data-action="minimize" aria-label="Minimize music">─</button><button data-action="maximize" aria-label="Maximize music">□</button><button data-action="close" aria-label="Close music">×</button></span>
       </header>
       <div class="window-body music-player">
-        <div class="album" aria-hidden="true"><span>UDONGE</span></div>
+        <img class="album" src="https://i1.sndcdn.com/artworks-nWI4NjBYaopp-0-t500x500.jpg" width="72" height="72" alt="Cover art for ERASE YOUR SOCIAL" loading="lazy" referrerpolicy="no-referrer">
         <div>
-          <div class="song-head"><span class="song-title">ERASE YOUR SOCIAL</span><span class="song-state" id="songState">[stopped]</span></div>
-          <div class="song-artist">Lucy Bedroque · via SoundCloud</div>
+          <div class="song-head"><span class="song-title">ERASE YOUR SOCIAL</span><span class="song-state" id="songState" role="status">[ready]</span></div>
+          <div class="song-artist"><a href="https://soundcloud.com/lucybedroque" target="_blank" rel="noreferrer">lucybedroque</a></div>
           <div class="song-progress"><span id="songElapsed">00:00</span><span class="progress-rail"><i class="progress-fill" id="songProgress" style="width:0"></i></span><span id="songDuration">--:--</span></div>
-          <div class="transport"><button type="button" id="playToggle" aria-label="Play track"><span id="playIcon" aria-hidden="true">▶</span> <span id="playLabel">play</span></button><button type="button" id="restartTrack" aria-label="Restart track">↺ restart</button><button type="button" id="repeatToggle" aria-label="Toggle repeat" aria-pressed="false">repeat: off</button><label class="volume-control" for="volumeSlider"><span>vol</span><input type="range" id="volumeSlider" min="0" max="100" value="35" step="1" aria-label="Player volume"><output id="volumeValue" for="volumeSlider">35%</output></label><a href="https://on.soundcloud.com/rcLJzFszcjJT8UsgYk" target="_blank" rel="noreferrer">source ↗</a></div>
+          <div class="transport"><button type="button" id="playToggle" aria-label="Play track"><span id="playIcon" aria-hidden="true">▶</span> <span id="playLabel">play</span></button><button type="button" id="restartTrack" aria-label="Restart track">↺ restart</button><button type="button" id="repeatToggle" aria-label="Toggle repeat" aria-pressed="false">repeat: off</button><label class="volume-control" for="volumeSlider"><span>vol</span><input type="range" id="volumeSlider" min="0" max="100" value="35" step="1" aria-label="Player volume"><output id="volumeValue" for="volumeSlider">35%</output></label><a href="https://soundcloud.com/lucybedroque/social" target="_blank" rel="noreferrer">SoundCloud ↗</a></div>
         </div>
       </div>
     </section>
@@ -655,7 +637,7 @@
 
   <div class="hint">ALT + 1..5 : toggle window<br>ESC : close focused</div>
   <a class="credit" href="https://x.com/majiruomoi/status/2034452303114272804" target="_blank" rel="noreferrer">wallpaper @majiruomoi</a>
-  <div class="audio-mount" id="audioMount" data-state="uninitialized" aria-hidden="true"><iframe id="soundcloudPlayer" title="SoundCloud audio player" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/little-sios/reisens-theme-lunatic-eyes-invisible-full-moon&amp;auto_play=false&amp;show_artwork=false&amp;show_user=false&amp;show_playcount=false&amp;sharing=false&amp;buying=false&amp;download=false&amp;color=%23f0efea"></iframe></div>
+  <audio id="musicAudio" src="https://v.pyon.page/eraseyoursocial.flac" preload="metadata" hidden></audio>
 
   <template id="fetchTemplate">
     <div class="fetch">
@@ -924,7 +906,7 @@
           addLine('opened ~/links in lf', 'term-muted');
         } else if (name === 'music' || name === 'ncmpcpp') {
           showWindow('music');
-          addLine('connected to mpd: playing Lunatic Eyes', 'term-muted');
+          addLine('opened ERASE YOUR SOCIAL in ncmpcpp', 'term-muted');
         } else if (name === 'htop' || name === 'btop' || name === 'top') {
           showWindow('htop');
           addLine('opened btop', 'term-muted');
@@ -972,8 +954,7 @@
         }
       });
 
-      const audioMount = document.getElementById('audioMount');
-      const soundcloudFrame = document.getElementById('soundcloudPlayer');
+      const audio = document.getElementById('musicAudio');
       const playToggle = document.getElementById('playToggle');
       const playIcon = document.getElementById('playIcon');
       const playLabel = document.getElementById('playLabel');
@@ -986,212 +967,101 @@
       const volumeSlider = document.getElementById('volumeSlider');
       const volumeValue = document.getElementById('volumeValue');
       const waybarMeter = document.getElementById('waybarMeter');
-      let soundcloudWidget = null;
-      let soundcloudReady = false;
-      let soundcloudPlaying = false;
-      let wantsPlayback = true;
-      let repeatTrack = false;
-      let mutedAutoplay = true;
-      let durationMs = 0;
-      let autoplayTimer = 0;
-      let playbackVolume = Number(volumeSlider.value);
+      let playAttempt = 0;
 
       function formatTime(seconds) {
-        const safeSeconds = Math.max(0, Math.floor(Number(seconds) || 0));
-        const minutes = Math.floor(safeSeconds / 60);
-        const remainder = String(safeSeconds % 60).padStart(2, '0');
-        return `${String(minutes).padStart(2, '0')}:${remainder}`;
+        const time = Math.max(0, Math.floor(seconds));
+        const minutes = String(Math.floor(time / 60)).padStart(2, '0');
+        return `${minutes}:${String(time % 60).padStart(2, '0')}`;
       }
 
-      function renderPlaybackProgress(positionMs, relativePosition) {
-        const current = Number(positionMs) || 0;
-        songElapsed.textContent = formatTime(current / 1000);
-        if (durationMs) songDuration.textContent = formatTime(durationMs / 1000);
-        songProgress.style.width = `${Math.min(100, Math.max(0, Number(relativePosition) * 100 || 0))}%`;
+      function renderPlaybackProgress() {
+        const hasDuration = Number.isFinite(audio.duration) && audio.duration > 0;
+        songElapsed.textContent = formatTime(audio.currentTime);
+        songDuration.textContent = hasDuration ? formatTime(audio.duration) : '--:--';
+        const progress = hasDuration ? Math.min(100, audio.currentTime / audio.duration * 100) : 0;
+        songProgress.style.width = `${progress}%`;
       }
 
       function setPlayerUi(state) {
-        audioMount.dataset.state = state;
         songState.textContent = `[${state}]`;
-        const isActive = soundcloudPlaying || state === 'autoplay muted' || state === 'buffering' || state === 'starting';
-        waybarMeter.classList.toggle('is-playing', state === 'playing' || state === 'autoplay muted');
-
-        if (mutedAutoplay && isActive) {
-          playIcon.textContent = '♪';
-          playLabel.textContent = 'sound on';
-          playToggle.setAttribute('aria-label', 'Enable sound');
-        } else if (wantsPlayback && isActive) {
-          playIcon.textContent = 'Ⅱ';
-          playLabel.textContent = 'pause';
-          playToggle.setAttribute('aria-label', 'Pause track');
-        } else {
-          playIcon.textContent = '▶';
-          playLabel.textContent = 'play';
-          playToggle.setAttribute('aria-label', 'Play track');
-        }
-
+        waybarMeter.classList.toggle('is-playing', state === 'playing' || state === 'playing muted');
+        const active = !audio.paused && !audio.ended && !audio.error;
+        playIcon.textContent = active ? (audio.muted ? '♪' : 'Ⅱ') : '▶';
+        playLabel.textContent = active ? (audio.muted ? 'sound on' : 'pause') : 'play';
+        playToggle.setAttribute('aria-label', active ? (audio.muted ? 'Enable sound' : 'Pause track') : 'Play track');
       }
 
-      function initializeSoundCloud() {
-        if (!window.SC || !SC.Widget) {
-          wantsPlayback = false;
-          mutedAutoplay = false;
-          setPlayerUi('player unavailable');
-          return;
-        }
-
-        soundcloudWidget = SC.Widget(soundcloudFrame);
-        const events = SC.Widget.Events;
-
-        soundcloudWidget.bind(events.READY, () => {
-          soundcloudReady = true;
-          wantsPlayback = true;
-          mutedAutoplay = true;
-          setPlayerUi('starting');
-          soundcloudWidget.getDuration(value => {
-            durationMs = Number(value) || 0;
-            if (durationMs) songDuration.textContent = formatTime(durationMs / 1000);
-          });
-          soundcloudWidget.setVolume(0);
-          soundcloudWidget.play();
-          window.clearTimeout(autoplayTimer);
-          autoplayTimer = window.setTimeout(() => {
-            if (songElapsed.textContent === '00:00') {
-              soundcloudPlaying = false;
-              wantsPlayback = false;
-              mutedAutoplay = false;
-              setPlayerUi('ready');
-            }
-          }, 3000);
-        });
-
-        soundcloudWidget.bind(events.PLAY, () => {
-          soundcloudPlaying = true;
-          wantsPlayback = true;
-          setPlayerUi(mutedAutoplay ? 'autoplay muted' : 'playing');
-        });
-
-        soundcloudWidget.bind(events.PAUSE, () => {
-          soundcloudPlaying = false;
-          window.clearTimeout(autoplayTimer);
-          if (mutedAutoplay && wantsPlayback) {
-            mutedAutoplay = false;
-            wantsPlayback = false;
-            setPlayerUi('ready');
-            return;
-          }
-          wantsPlayback = false;
-          setPlayerUi('paused');
-        });
-
-        soundcloudWidget.bind(events.PLAY_PROGRESS, event => {
-          soundcloudPlaying = true;
-          if (Number(event.currentPosition) > 0) {
-            window.clearTimeout(autoplayTimer);
-            setPlayerUi(mutedAutoplay ? 'autoplay muted' : 'playing');
-          }
-          renderPlaybackProgress(event.currentPosition, event.relativePosition);
-        });
-
-        soundcloudWidget.bind(events.FINISH, () => {
-          if (repeatTrack) {
-            soundcloudWidget.seekTo(0);
-            soundcloudWidget.play();
-          } else {
-            soundcloudPlaying = false;
-            wantsPlayback = false;
-            setPlayerUi('stopped');
-            songElapsed.textContent = '00:00';
-            songProgress.style.width = '0';
-          }
-        });
-
-        soundcloudWidget.bind(events.ERROR, () => {
-          soundcloudPlaying = false;
-          wantsPlayback = false;
-          mutedAutoplay = false;
-          setPlayerUi('player unavailable');
-        });
-      }
-
-      function loadSoundCloudApi() {
-        if (window.SC && SC.Widget) {
-          initializeSoundCloud();
-          return;
-        }
-        if (document.querySelector('script[data-soundcloud-api]')) return;
-        const script = document.createElement('script');
-        script.src = 'https://w.soundcloud.com/player/api.js';
-        script.dataset.soundcloudApi = 'true';
-        script.addEventListener('load', initializeSoundCloud);
-        script.addEventListener('error', () => {
-          wantsPlayback = false;
-          setPlayerUi('player unavailable');
-        });
-        document.head.append(script);
-      }
-
-      function togglePlayback() {
-        if (!soundcloudReady || !soundcloudWidget) {
-          wantsPlayback = true;
-          setPlayerUi('loading');
-          loadSoundCloudApi();
-          return;
-        }
-
-        if (mutedAutoplay) {
-          mutedAutoplay = false;
-          wantsPlayback = true;
-          soundcloudWidget.setVolume(playbackVolume);
-          soundcloudWidget.play();
-          soundcloudPlaying = true;
-          setPlayerUi('playing');
-          return;
-        }
-
-        if (soundcloudPlaying) {
-          wantsPlayback = false;
-          soundcloudWidget.pause();
-          soundcloudPlaying = false;
-          setPlayerUi('paused');
-        } else {
-          wantsPlayback = true;
-          soundcloudWidget.setVolume(playbackVolume);
-          soundcloudWidget.play();
-          setPlayerUi('buffering');
+      async function playAudio() {
+        const attempt = ++playAttempt;
+        if (audio.error) audio.load();
+        setPlayerUi('loading');
+        try {
+          await audio.play();
+        } catch (error) {
+          if (attempt !== playAttempt || error.name === 'AbortError') return;
+          setPlayerUi(error.name === 'NotAllowedError' ? 'ready' : 'audio unavailable');
         }
       }
 
-      function restartTrack() {
-        wantsPlayback = true;
-        if (!soundcloudReady || !soundcloudWidget) {
-          setPlayerUi('loading');
-          loadSoundCloudApi();
-          return;
-        }
-        mutedAutoplay = false;
-        soundcloudWidget.setVolume(playbackVolume);
-        soundcloudWidget.seekTo(0);
-        soundcloudWidget.play();
-        soundcloudPlaying = true;
-        setPlayerUi('playing');
+      function updateVolume() {
+        const percent = Number(volumeSlider.value);
+        audio.volume = percent / 100;
+        volumeValue.textContent = `${percent}%`;
       }
 
-      playToggle.addEventListener('click', togglePlayback);
-      restartButton.addEventListener('click', restartTrack);
-      volumeSlider.addEventListener('input', () => {
-        playbackVolume = Number(volumeSlider.value);
-        volumeValue.textContent = `${playbackVolume}%`;
-        if (soundcloudReady && soundcloudWidget && !mutedAutoplay) {
-          soundcloudWidget.setVolume(playbackVolume);
-        }
+      for (const event of ['loadedmetadata', 'durationchange', 'timeupdate', 'seeked']) {
+        audio.addEventListener(event, renderPlaybackProgress);
+      }
+
+      audio.addEventListener('playing', () => setPlayerUi(audio.muted ? 'playing muted' : 'playing'));
+      audio.addEventListener('waiting', () => {
+        if (!audio.paused) setPlayerUi('buffering');
       });
+      audio.addEventListener('pause', () => {
+        if (!audio.ended && !audio.error) setPlayerUi('paused');
+      });
+      audio.addEventListener('ended', () => setPlayerUi('stopped'));
+      audio.addEventListener('error', () => setPlayerUi('audio unavailable'));
+
+      playToggle.addEventListener('click', () => {
+        if (!audio.paused && !audio.ended && !audio.muted) {
+          ++playAttempt;
+          audio.pause();
+          return;
+        }
+        audio.muted = false;
+        if (audio.paused || audio.ended) playAudio();
+        else setPlayerUi(audio.readyState >= 3 ? 'playing' : 'buffering');
+      });
+
+      restartButton.addEventListener('click', () => {
+        audio.currentTime = 0;
+        audio.muted = false;
+        renderPlaybackProgress();
+        playAudio();
+      });
+
       repeatToggle.addEventListener('click', () => {
-        repeatTrack = !repeatTrack;
-        repeatToggle.setAttribute('aria-pressed', String(repeatTrack));
-        repeatToggle.textContent = `repeat: ${repeatTrack ? 'on' : 'off'}`;
+        audio.loop = !audio.loop;
+        repeatToggle.setAttribute('aria-pressed', String(audio.loop));
+        repeatToggle.textContent = `repeat: ${audio.loop ? 'on' : 'off'}`;
       });
-      loadSoundCloudApi();
+
+      volumeSlider.addEventListener('input', updateVolume);
+      updateVolume();
+      renderPlaybackProgress();
+
+      if ('mediaSession' in navigator && typeof MediaMetadata === 'function') {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'ERASE YOUR SOCIAL',
+          artist: 'lucybedroque',
+          artwork: [{ src: 'https://i1.sndcdn.com/artworks-nWI4NjBYaopp-0-t500x500.jpg', sizes: '500x500', type: 'image/jpeg' }]
+        });
+      }
+
+      audio.muted = true;
+      playAudio();
 
       function tick() {
         const now = new Date();
